@@ -26,7 +26,7 @@ ColumnLayout {
         Layout.fillWidth: true
         wrapMode: Text.WordWrap
         visible: !root.service
-        text: "Notification server is disabled to avoid conflicting with your current daemon. Stop it yourself, then start mshell with MSHELL_NOTIFICATIONS=1."
+        text: "Notification server is disabled to avoid conflicting with your current daemon. Stop it yourself, then start ovrshl with OVRSHL_NOTIFICATIONS=1."
     }
     Label {
         visible: root.service !== null && list.count === 0

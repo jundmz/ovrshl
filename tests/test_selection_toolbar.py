@@ -31,7 +31,7 @@ class SelectionTest(unittest.TestCase):
         # An explicit interpreter also works on systems without python3 on PATH.
         binary.write_text(f"#!{sys.executable}\n" + (ROOT / "tests/mock_wl_paste.py").read_text().split("\n", 1)[1])
         binary.chmod(0o700)
-        environment = patch.dict(os.environ, {"PATH": self.temp.name, "MSHELL_TEST_SELECTION_MODE": "text"})
+        environment = patch.dict(os.environ, {"PATH": self.temp.name, "OVRSHL_TEST_SELECTION_MODE": "text"})
         environment.start()
         self.addCleanup(environment.stop)
 
@@ -40,20 +40,20 @@ class SelectionTest(unittest.TestCase):
         self.assertEqual(selection.read_selection("clipboard"), "clipboard test text")
 
     def test_no_silent_clipboard_fallback(self):
-        with patch.dict(os.environ, {"MSHELL_TEST_SELECTION_MODE": "missing"}):
+        with patch.dict(os.environ, {"OVRSHL_TEST_SELECTION_MODE": "missing"}):
             with self.assertRaisesRegex(ValueError, "No readable text") as error:
                 selection.read_selection("primary")
         self.assertNotIn("private diagnostic", str(error.exception))
 
     def test_empty_invalid_and_oversized(self):
         for mode in ("empty", "invalid", "oversized"):
-            with self.subTest(mode=mode), patch.dict(os.environ, {"MSHELL_TEST_SELECTION_MODE": mode}):
+            with self.subTest(mode=mode), patch.dict(os.environ, {"OVRSHL_TEST_SELECTION_MODE": mode}):
                 with self.assertRaises(ValueError):
                     selection.read_selection("primary")
 
     def test_timeout_is_bounded_and_reaps_child(self):
         start = time.monotonic()
-        with patch.dict(os.environ, {"MSHELL_TEST_SELECTION_MODE": "timeout"}):
+        with patch.dict(os.environ, {"OVRSHL_TEST_SELECTION_MODE": "timeout"}):
             with self.assertRaisesRegex(ValueError, "timed out"):
                 selection.read_selection("primary", timeout=0.1)
         self.assertLess(time.monotonic() - start, 2)
@@ -72,7 +72,7 @@ class ToolbarSettingsTest(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
         self.addCleanup(self.temp.cleanup)
-        self.path = Path(self.temp.name) / "mshell/text-toolbar.json"
+        self.path = Path(self.temp.name) / "ovrshl/text-toolbar.json"
 
     def test_default_without_creating_file(self):
         self.assertEqual(settings.load(self.path), settings.DEFAULTS)

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Standalone mshell processor example. Requires an already-running local Ollama.
+"""Standalone ovrshl processor example. Requires an already-running local Ollama.
 
-Copy this file outside mshell and make it executable. Standard library only.
+Copy this file outside ovrshl and make it executable. Standard library only.
 No model downloads, shell commands, clipboard access, files or tools are exposed
 to the model. Change provider integration here, not in QML.
 """
@@ -40,9 +40,9 @@ def process(request):
     language = options.get("language", "English")
     if not isinstance(language, str) or not language.strip() or len(language) > 80:
         raise ValueError("Invalid target language.")
-    model = os.environ.get("MSHELL_OLLAMA_MODEL", "")
+    model = os.environ.get("OVRSHL_OLLAMA_MODEL", "")
     if not model:
-        raise ValueError("Set MSHELL_OLLAMA_MODEL to an already-installed local model.")
+        raise ValueError("Set OVRSHL_OLLAMA_MODEL to an already-installed local model.")
     instruction = INSTRUCTIONS[action]
     if action == "translate":
         instruction += " Target language: " + language.strip()
@@ -81,7 +81,7 @@ def main():
         response = {"version": 1, "ok": False, "error": "Cannot reach local Ollama or complete the request. Check the server and installed model."}
     except (ValueError, UnicodeError):
         # Do not echo request text, server responses, credentials or tracebacks.
-        response = {"version": 1, "ok": False, "error": "Invalid request, model response, or configuration. Check MSHELL_OLLAMA_MODEL and protocol limits."}
+        response = {"version": 1, "ok": False, "error": "Invalid request, model response, or configuration. Check OVRSHL_OLLAMA_MODEL and protocol limits."}
     print(json.dumps(response, ensure_ascii=True))
 
 

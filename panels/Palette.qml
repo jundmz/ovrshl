@@ -33,7 +33,7 @@ ColumnLayout {
             openPanel(result.panel);
         } else if (result.entry.runInTerminal) {
             // One executable name/path; never parse an environment value as shell code.
-            const terminal = Quickshell.env("MSHELL_TERMINAL") || "foot";
+            const terminal = Quickshell.env("OVRSHL_TERMINAL") || "foot";
             Quickshell.execDetached({ command: [terminal, "-e"].concat(result.entry.command), workingDirectory: result.entry.workingDirectory });
             closeRequested();
         } else {

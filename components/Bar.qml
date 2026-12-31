@@ -14,7 +14,7 @@ PanelWindow {
     readonly property var screenWorkspaces: workspaces.workspaces.filter(w => w.output === root.screen?.name)
     // Match the compositor's outer gap without changing gaps between windows.
     readonly property int windowGap: {
-        const configured = Quickshell.env("MSHELL_WINDOW_GAP");
+        const configured = Quickshell.env("OVRSHL_WINDOW_GAP");
         const value = Number(configured);
         return configured && Number.isFinite(value) && value >= 0
             ? Math.round(value) : (workspaces.compositor === "niri" ? 16 : 0);
@@ -46,7 +46,7 @@ PanelWindow {
             spacing: 6
             BarButton {
                 visible: root.mainMonitor
-                text: "mshell"
+                text: "ovrshl"
                 onClicked: root.openPanel("palette", root.screen)
             }
             Repeater {

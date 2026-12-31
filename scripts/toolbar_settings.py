@@ -16,7 +16,7 @@ def settings_path():
     base = Path(os.environ.get("XDG_CONFIG_HOME") or Path.home() / ".config")
     if not base.is_absolute():
         base = Path.home() / ".config"
-    return base / "mshell/text-toolbar.json"
+    return base / "ovrshl/text-toolbar.json"
 
 
 def validate(data):
@@ -75,7 +75,7 @@ def main():
             tools = save(path, json.loads(line))
         response = {"ok": True, "tools": tools}
     except (OSError, ValueError, UnicodeError):
-        response = {"ok": False, "error": "Could not read/save toolbar settings. Check ~/.config/mshell/text-toolbar.json and its permissions."}
+        response = {"ok": False, "error": "Could not read/save toolbar settings. Check ~/.config/ovrshl/text-toolbar.json and its permissions."}
     print(json.dumps(response))
 
 

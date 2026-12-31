@@ -46,7 +46,7 @@ def main():
         parser.error("Use an HTTPS URL on doc.qt.io or quickshell.org")
     name = re.sub(r"[^a-zA-Z0-9._-]+", "_", url.netloc + url.path).strip("_")
     destination = ROOT / ".cache" / "docs" / (name + ".txt")
-    request = Request(args.url, headers={"User-Agent": "mshell-doc-cache/1.0"})
+    request = Request(args.url, headers={"User-Agent": "ovrshl-doc-cache/1.0"})
     with urlopen(request, timeout=30) as response:
         html = response.read().decode("utf-8")
     page = PageText()

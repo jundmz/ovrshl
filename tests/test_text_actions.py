@@ -87,7 +87,7 @@ class ExternalProcessorTest(unittest.TestCase):
         opener = MagicMock()
         opener.open.return_value.__enter__.return_value.read.return_value = json.dumps(
             {"message": {"content": "Translated text"}}).encode()
-        with patch.dict("os.environ", {"MSHELL_OLLAMA_MODEL": "test-model"}), \
+        with patch.dict("os.environ", {"OVRSHL_OLLAMA_MODEL": "test-model"}), \
                 patch("urllib.request.build_opener", return_value=opener):
             result = ollama.process(request("translate"))
         req = opener.open.call_args.args[0]
@@ -104,7 +104,7 @@ class ExternalProcessorTest(unittest.TestCase):
 
     def test_invalid_model_response(self):
         opener = MagicMock()
-        with patch.dict("os.environ", {"MSHELL_OLLAMA_MODEL": "test-model"}), \
+        with patch.dict("os.environ", {"OVRSHL_OLLAMA_MODEL": "test-model"}), \
                 patch("urllib.request.build_opener", return_value=opener):
             for data in [b"invalid", b"[]", b'{}', b"x" * 256001,
                          json.dumps({"message": {"content": "x" * 64001}}).encode()]:

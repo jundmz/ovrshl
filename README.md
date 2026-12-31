@@ -1,4 +1,6 @@
-# mshell
+# ovrshl
+
+[GitHub](https://github.com/jundmz/ovrshl) · formerly mshell
 
 A modular Quickshell starter for **niri and Hyprland**. Target: Quickshell 0.3.2.
 The current machine runs niri; the compositor adapter is selected automatically.
@@ -35,7 +37,7 @@ Requirements:
 - `wl-paste` from wl-clipboard for toolbar selection capture (native paste is the fallback).
 
 ```sh
-cd /home/jundmz/backup/mshell
+cd /home/jundmz/backup/ovrshl
 qs --version
 qs -p .
 ```
@@ -43,8 +45,8 @@ qs -p .
 Quickshell is not currently on this machine's PATH. The project launcher works
 with the existing binary via a local `.cache/bin/qs` symlink:
 ```sh
-./scripts/mshell.sh ipc call shell status
-./scripts/mshell.sh  # Start only if no mshell instance is already running
+./scripts/ovrshl.sh ipc call shell status
+./scripts/ovrshl.sh  # Start only if no ovrshl instance is already running
 ```
 The launcher adds `-p` automatically. It resolves `QS_BIN` first, then `qs` on PATH,
 then the local cached symlink. The symlink is machine-local and may become invalid
@@ -59,16 +61,18 @@ system/compositor configuration were installed or changed by this project.
 
 ### Installing through Home Manager
 This is an independent Git repository. Its flake exports
-`homeManagerModules.default` (also named `homeManagerModules.mshell`) using the
+`homeManagerModules.default` (also named `homeManagerModules.ovrshl`) using the
 consumer's existing packages; it adds no nixpkgs dependency of its own.
 
-The module deploys a filtered runtime snapshot and a stable `mshell` command with
+The module deploys a filtered runtime snapshot and a stable `ovrshl` command with
 its dependencies. Startup/bindings remain explicitly managed by your desktop
-configuration. Edit this checkout, commit, and update the consuming flake's
-`mshell` input to deploy a new version—not the generated files under `~/.config`.
+configuration. Use `inputs.ovrshl.url = "github:jundmz/ovrshl"`. Edit this checkout,
+commit and push, then update the consuming flake's `ovrshl` input to deploy a new
+version—not the generated files under `~/.config`.
 
 See [docs/NIX_MIGRATION.md](docs/NIX_MIGRATION.md) for flake integration, updates,
-validation and safe handover of the running shell.
+validation, migration from mshell (including `OVRSHL_*` environment variables and
+settings paths), and safe handover of the running shell.
 
 ### Monitor bars
 Every bar is always visible with a transparent background: main bars are 34 pixels
@@ -85,17 +89,17 @@ from windows is preserved for both orientations. The bar compensates for the
 compositor's outer window gap in its reserved space (never below zero).
 The default compensation is 16 pixels on
 niri, matching this machine's `layout { gaps 16; }`, and zero elsewhere. This is
-not auto-detected: if your compositor gap differs, set `MSHELL_WINDOW_GAP` to its
-actual value, e.g. `MSHELL_WINDOW_GAP=0 qs -p .` for a gapless layout. An excessive
+not auto-detected: if your compositor gap differs, set `OVRSHL_WINDOW_GAP` to its
+actual value, e.g. `OVRSHL_WINDOW_GAP=0 qs -p .` for a gapless layout. An excessive
 value can make windows overlap the bar. Compositor configuration is not changed.
 
 By default the first screen reported by Quickshell is the main monitor. To choose
 one or more explicitly, use comma-separated output names (from `niri msg outputs`
 or `hyprctl monitors`):
 ```sh
-MSHELL_MAIN_MONITORS=DP-1 qs -p .
+OVRSHL_MAIN_MONITORS=DP-1 qs -p .
 # Multiple main monitors:
-MSHELL_MAIN_MONITORS=DP-1,HDMI-A-1 qs -p .
+OVRSHL_MAIN_MONITORS=DP-1,HDMI-A-1 qs -p .
 ```
 If none of the configured monitors is connected, the first available screen is
 used. Monitor roles do not follow keyboard focus. Other panels remain accessible
@@ -105,7 +109,7 @@ through the keyboard shortcuts / IPC below.
 Disabled by default to avoid conflicting with an existing notification daemon.
 After **you** stop your existing daemon, opt in:
 ```sh
-MSHELL_NOTIFICATIONS=1 qs -p .
+OVRSHL_NOTIFICATIONS=1 qs -p .
 ```
 Do not run two notification servers on the same session bus. This MVP keeps only
 active notifications, not persistent history. Expired notifications disappear;
@@ -114,17 +118,17 @@ Do Not Disturb suppresses toasts. No notification sounds are added.
 
 ### Terminal applications
 ```sh
-MSHELL_TERMINAL=alacritty qs -p .
+OVRSHL_TERMINAL=alacritty qs -p .
 ```
-`MSHELL_TERMINAL` is one executable name or path, not a shell command. The palette
+`OVRSHL_TERMINAL` is one executable name or path, not a shell command. The palette
 uses the terminal's `-e` option; adapt it if your terminal uses another convention.
 
 ### Text actions
 Select text in any application, then invoke the floating toolbar:
 ```sh
-./scripts/mshell.sh ipc call shell toolbar           # Primary selection; app support varies
-./scripts/mshell.sh ipc call shell clipboardToolbar  # Explicit alternative after copying text
-./scripts/mshell.sh ipc call shell toggle text       # Regular manual-paste panel
+./scripts/ovrshl.sh ipc call shell toolbar           # Primary selection; app support varies
+./scripts/ovrshl.sh ipc call shell clipboardToolbar  # Explicit alternative after copying text
+./scripts/ovrshl.sh ipc call shell toggle text       # Regular manual-paste panel
 ```
 Suggested bindings: **Super+Y** and **Super+Shift+Y** (examples only; not installed).
 Super+T already launches Alacritty on this machine. Its niri config is Home

@@ -17,14 +17,14 @@ class LauncherTest(unittest.TestCase):
             binary.chmod(0o700)
             env = dict(os.environ, QS_BIN=str(binary))
             for args in ([], ["ipc", "call", "shell", "toolbar"], ["a b", "$(not-a-command)"]):
-                result = subprocess.run(["bash", str(ROOT / "scripts/mshell.sh"), *args],
+                result = subprocess.run(["bash", str(ROOT / "scripts/ovrshl.sh"), *args],
                                         cwd=temp, env=env, capture_output=True, text=True, timeout=5)
                 self.assertEqual(result.returncode, 0, result.stderr)
                 self.assertEqual(json.loads(result.stdout), ["-p", str(ROOT), *args])
 
     def test_invalid_override_does_not_start_another_binary(self):
-        result = subprocess.run(["bash", str(ROOT / "scripts/mshell.sh")],
-                                env=dict(os.environ, QS_BIN="/nonexistent/mshell-test-qs"),
+        result = subprocess.run(["bash", str(ROOT / "scripts/ovrshl.sh")],
+                                env=dict(os.environ, QS_BIN="/nonexistent/ovrshl-test-qs"),
                                 capture_output=True, text=True, timeout=5)
         self.assertEqual(result.returncode, 127)
         self.assertIn("executable not found", result.stderr)

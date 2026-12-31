@@ -8,9 +8,9 @@ ScrollView {
         readOnly: true
         wrapMode: Text.WordWrap
         textFormat: TextEdit.PlainText
-        text: "MSHELL CHEAT SHEET\n\n"
+        text: "OVRSHL CHEAT SHEET\n\n"
               + "Bar: click a workspace to activate it on its monitor.\n"
-              + "mshell: open the application / command palette.\n"
+              + "ovrshl: open the application / command palette.\n"
               + "Stats: CPU, memory, disk and battery.\n"
               + "Audio: devices and per-application playback / recording volume.\n"
               + "Alerts: active notifications and Do Not Disturb.\n"

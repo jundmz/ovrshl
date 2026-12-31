@@ -34,7 +34,7 @@ let
               );
             };
           };
-          config.programs.mshell = {
+          config.programs.ovrshl = {
             enable = enabled;
             mainMonitors = [ "HDMI-A-1" ];
           };
@@ -43,7 +43,7 @@ let
     };
   enabled = (evaluate true).config;
   disabled = (evaluate false).config;
-  source = enabled.xdg.configFile."quickshell/mshell".source;
+  source = enabled.xdg.configFile."quickshell/ovrshl".source;
 in
 assert enabled.xdg.enable;
 assert builtins.length enabled.home.packages == 2;

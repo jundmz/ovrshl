@@ -14,7 +14,7 @@ ShellRoot {
     property string activePanel: ""
     property var panelScreen: null
     // Explicit names stay stable when focus changes; fall back on disconnect.
-    readonly property var configuredMainMonitors: (Quickshell.env("MSHELL_MAIN_MONITORS") || "")
+    readonly property var configuredMainMonitors: (Quickshell.env("OVRSHL_MAIN_MONITORS") || "")
         .split(",").map(name => name.trim()).filter(name => name.length > 0)
     readonly property var mainMonitors: {
         const connected = Quickshell.screens.filter(s => configuredMainMonitors.includes(s.name));
@@ -48,7 +48,7 @@ ShellRoot {
     SelectionToolbar { id: selectionToolbar; workspaces: workspaceService }
     Loader {
         id: notifications
-        active: Quickshell.env("MSHELL_NOTIFICATIONS") === "1"
+        active: Quickshell.env("OVRSHL_NOTIFICATIONS") === "1"
         sourceComponent: Component {
             Notifications { onOpenRequested: root.openPanel("notifications", null) }
         }

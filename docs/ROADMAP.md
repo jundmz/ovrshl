@@ -43,7 +43,7 @@
 - [x] Shared overlay host and text-request cancellation, timeout and errors.
 
 ## Deployment
-- [x] Home Manager module: filtered runtime snapshot, stable `mshell` launcher,
+- [x] Home Manager module: filtered runtime snapshot, stable `ovrshl` launcher,
   package/runtime dependencies and main-monitor/gap options; no implicit autostart.
 - [x] Module evaluation/source-filter harness and flake migration guide.
 - [ ] Build/activate within the user's actual pinned NixOS/Home Manager flake.

@@ -3,7 +3,7 @@
 # Does not use the real desktop's Wayland socket, D-Bus or PipeWire connection.
 set -euo pipefail
 root=$(cd -- "$(dirname -- "$0")/.." && pwd)
-export MSHELL_TEST_ROOT="$root"
+export OVRSHL_TEST_ROOT="$root"
 export QS_BIN="${QS_BIN:-qs}"
 export SWAY_BIN="${SWAY_BIN:-sway}"
 export NOTIFY_SEND_BIN="${NOTIFY_SEND_BIN:-notify-send}"
@@ -15,14 +15,14 @@ export XDG_RUNTIME_DIR="$runtime"
 export XDG_CONFIG_HOME="$runtime/config"
 mkdir -p "$runtime/bin" "$XDG_CONFIG_HOME"
 # The toolbar tests must never read the real primary selection or clipboard.
-ln -s "$MSHELL_TEST_ROOT/tests/mock_wl_paste.py" "$runtime/bin/wl-paste"
+ln -s "$OVRSHL_TEST_ROOT/tests/mock_wl_paste.py" "$runtime/bin/wl-paste"
 export PATH="$runtime/bin:$PATH"
-unset MSHELL_TEST_SELECTION_MODE
+unset OVRSHL_TEST_SELECTION_MODE
 unset WAYLAND_DISPLAY DISPLAY SWAYSOCK NIRI_SOCKET HYPRLAND_INSTANCE_SIGNATURE PIPEWIRE_REMOTE
 export QT_QPA_PLATFORM=wayland
 export WLR_BACKENDS=headless WLR_RENDERER=pixman WLR_HEADLESS_OUTPUTS=3
-export MSHELL_MAIN_MONITORS=HEADLESS-1
-export MSHELL_NOTIFICATIONS=1
+export OVRSHL_MAIN_MONITORS=HEADLESS-1
+export OVRSHL_NOTIFICATIONS=1
 sway_pid=""
 qs_pid=""
 niri_pid=""
@@ -34,8 +34,8 @@ cleanup() {
     rm -rf "$runtime"
 }
 trap cleanup EXIT
-mkdir -p "$MSHELL_TEST_ROOT/.cache/tests"
-logs="$MSHELL_TEST_ROOT/.cache/tests"
+mkdir -p "$OVRSHL_TEST_ROOT/.cache/tests"
+logs="$OVRSHL_TEST_ROOT/.cache/tests"
 printf 'output * mode 1280x720\n' > "$runtime/sway.conf"
 "$SWAY_BIN" --unsupported-gpu -c "$runtime/sway.conf" > "$logs/sway.log" 2>&1 &
 sway_pid=$!
@@ -50,17 +50,17 @@ if [[ -z "${socket:-}" ]]; then
 fi
 export WAYLAND_DISPLAY="${socket##*/}"
 export NIRI_SOCKET="$runtime/mock-niri.sock"
-python3 "$MSHELL_TEST_ROOT/tests/mock_niri.py" &
+python3 "$OVRSHL_TEST_ROOT/tests/mock_niri.py" &
 niri_pid=$!
 for _ in {1..50}; do
     [[ ! -S "$NIRI_SOCKET" ]] || break
     sleep 0.1
 done
-"$QS_BIN" -p "$MSHELL_TEST_ROOT" --no-color > "$logs/shell.log" 2>&1 &
+"$QS_BIN" -p "$OVRSHL_TEST_ROOT" --no-color > "$logs/shell.log" 2>&1 &
 qs_pid=$!
 ready=false
 for _ in {1..50}; do
-    if grep -q 'Configuration Loaded' "$logs/shell.log" && "$QS_BIN" -p "$MSHELL_TEST_ROOT" ipc call shell close >/dev/null 2>&1; then
+    if grep -q 'Configuration Loaded' "$logs/shell.log" && "$QS_BIN" -p "$OVRSHL_TEST_ROOT" ipc call shell close >/dev/null 2>&1; then
         ready=true
         break
     fi
@@ -72,24 +72,24 @@ if [[ "$ready" != true ]]; then
     exit 1
 fi
 for panel in palette performance mixer notifications help power text; do
-    "$QS_BIN" -p "$MSHELL_TEST_ROOT" ipc call shell open "$panel"
+    "$QS_BIN" -p "$OVRSHL_TEST_ROOT" ipc call shell open "$panel"
     sleep 0.5
-    "$QS_BIN" -p "$MSHELL_TEST_ROOT" ipc call shell status | python3 -c 'import json,sys; assert json.load(sys.stdin)["panel"] == sys.argv[1]' "$panel"
-    "$QS_BIN" -p "$MSHELL_TEST_ROOT" ipc call shell close
+    "$QS_BIN" -p "$OVRSHL_TEST_ROOT" ipc call shell status | python3 -c 'import json,sys; assert json.load(sys.stdin)["panel"] == sys.argv[1]' "$panel"
+    "$QS_BIN" -p "$OVRSHL_TEST_ROOT" ipc call shell close
 done
 if command -v "$NOTIFY_SEND_BIN" >/dev/null; then
-    "$NOTIFY_SEND_BIN" -t 1000 "mshell smoke test" "<b>Plain text body</b>"
+    "$NOTIFY_SEND_BIN" -t 1000 "ovrshl smoke test" "<b>Plain text body</b>"
     sleep 0.2
-    "$QS_BIN" -p "$MSHELL_TEST_ROOT" ipc call shell open notifications
-    "$QS_BIN" -p "$MSHELL_TEST_ROOT" ipc call shell status | python3 -c 'import json,sys; assert json.load(sys.stdin)["notifications"] == 1'
+    "$QS_BIN" -p "$OVRSHL_TEST_ROOT" ipc call shell open notifications
+    "$QS_BIN" -p "$OVRSHL_TEST_ROOT" ipc call shell status | python3 -c 'import json,sys; assert json.load(sys.stdin)["notifications"] == 1'
     sleep 1.5
-    "$QS_BIN" -p "$MSHELL_TEST_ROOT" ipc call shell status | python3 -c 'import json,sys; assert json.load(sys.stdin)["notifications"] == 0'
+    "$QS_BIN" -p "$OVRSHL_TEST_ROOT" ipc call shell status | python3 -c 'import json,sys; assert json.load(sys.stdin)["notifications"] == 0'
 else
     printf 'Skipping notification delivery test: notify-send unavailable.\n'
 fi
-"$QS_BIN" -p "$MSHELL_TEST_ROOT" ipc call shell close
-"$QS_BIN" -p "$MSHELL_TEST_ROOT" ipc call shell status | python3 -c 'import json,sys; s=json.load(sys.stdin); assert s["screens"] == 3 and s["workspaces"] == 4 and s["metricsReady"], s'
-"$QS_BIN" -p "$MSHELL_TEST_ROOT" ipc call shell status | python3 -c '
+"$QS_BIN" -p "$OVRSHL_TEST_ROOT" ipc call shell close
+"$QS_BIN" -p "$OVRSHL_TEST_ROOT" ipc call shell status | python3 -c 'import json,sys; s=json.load(sys.stdin); assert s["screens"] == 3 and s["workspaces"] == 4 and s["metricsReady"], s'
+"$QS_BIN" -p "$OVRSHL_TEST_ROOT" ipc call shell status | python3 -c '
 import json,sys
 bars = {b["screen"]: b for b in json.load(sys.stdin)["bars"]}
 assert len(bars) == 3, bars
@@ -100,21 +100,21 @@ for output, ids in [("HEADLESS-2", [3]), ("HEADLESS-3", [4])]:
     assert (side["edge"], side["width"], side["height"], side["workspaces"]) == ("left", 22, 720, ids), side
 '
 for action in toolbar clipboardToolbar; do
-    "$QS_BIN" -p "$MSHELL_TEST_ROOT" ipc call shell "$action"
+    "$QS_BIN" -p "$OVRSHL_TEST_ROOT" ipc call shell "$action"
     ready=false
     for _ in {1..50}; do
-        if "$QS_BIN" -p "$MSHELL_TEST_ROOT" ipc call shell status | python3 -c 'import json,sys; s=json.load(sys.stdin); sys.exit(0 if s["toolbarVisible"] and not s["toolbarCapturing"] and s["toolbarGeometryValid"] else 1)'; then
+        if "$QS_BIN" -p "$OVRSHL_TEST_ROOT" ipc call shell status | python3 -c 'import json,sys; s=json.load(sys.stdin); sys.exit(0 if s["toolbarVisible"] and not s["toolbarCapturing"] and s["toolbarGeometryValid"] else 1)'; then
             ready=true
             break
         fi
         sleep 0.1
     done
     [[ "$ready" == true ]] || exit 1
-    "$QS_BIN" -p "$MSHELL_TEST_ROOT" ipc call shell close
-    "$QS_BIN" -p "$MSHELL_TEST_ROOT" ipc call shell status | python3 -c 'import json,sys; assert not json.load(sys.stdin)["toolbarVisible"]'
+    "$QS_BIN" -p "$OVRSHL_TEST_ROOT" ipc call shell close
+    "$QS_BIN" -p "$OVRSHL_TEST_ROOT" ipc call shell status | python3 -c 'import json,sys; assert not json.load(sys.stdin)["toolbarVisible"]'
 done
-python3 "$MSHELL_TEST_ROOT/tests/smoke_text_processor.py"
-python3 "$MSHELL_TEST_ROOT/tests/smoke_selection_toolbar.py"
+python3 "$OVRSHL_TEST_ROOT/tests/smoke_text_processor.py"
+python3 "$OVRSHL_TEST_ROOT/tests/smoke_selection_toolbar.py"
 sleep 2
 if grep -E 'ERROR:|ReferenceError|TypeError|binding loop|Binding loop|Cannot assign|Unable to assign' "$logs/shell.log" "$logs/text-processor.log" "$logs/selection-toolbar.log"; then
     exit 1

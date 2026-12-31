@@ -5,8 +5,8 @@ import "TextToolCatalog.js" as Catalog
 
 Scope {
     id: root
-    readonly property string processor: Quickshell.env("MSHELL_TEXT_PROCESSOR") || ""
-    readonly property string destination: Quickshell.env("MSHELL_TEXT_DESTINATION") || ""
+    readonly property string processor: Quickshell.env("OVRSHL_TEXT_PROCESSOR") || ""
+    readonly property string destination: Quickshell.env("OVRSHL_TEXT_DESTINATION") || ""
     readonly property bool externalAvailable: processor.startsWith("/") && destination.length > 0
     readonly property string helper: decodeURIComponent(Qt.resolvedUrl("../scripts/text_actions.py").toString().replace(/^file:\/\//, ""))
     property bool busy: false

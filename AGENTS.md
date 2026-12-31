@@ -1,4 +1,4 @@
-# mshell
+# ovrshl
 
 A small, modular Quickshell desktop shell for niri and Hyprland. Target Quickshell v0.3.2;
 Qt version follows the installed Quickshell build (Qt 6 docs are rolling).

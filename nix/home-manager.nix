@@ -1,5 +1,5 @@
 # Import this module from your existing Home Manager configuration.
-# It installs mshell but deliberately does not start it or alter compositor binds.
+# It installs ovrshl but deliberately does not start it or alter compositor binds.
 {
   config,
   lib,
@@ -7,7 +7,7 @@
   ...
 }:
 let
-  cfg = config.programs.mshell;
+  cfg = config.programs.ovrshl;
   qmlFiles =
     directory: lib.fileset.fileFilter (file: file.hasExt "qml" || file.hasExt "js") directory;
   runtimeSource = lib.fileset.toSource {
@@ -21,24 +21,24 @@ let
       (lib.fileset.fileFilter (file: file.hasExt "py") ../scripts)
     ];
   };
-  configPath = "${config.xdg.configHome}/quickshell/mshell";
+  configPath = "${config.xdg.configHome}/quickshell/ovrshl";
   launcher = pkgs.writeShellApplication {
-    name = "mshell";
+    name = "ovrshl";
     runtimeInputs = [
       cfg.package
       pkgs.python3
       pkgs.wl-clipboard
     ];
     text = ''
-      export MSHELL_MAIN_MONITORS=${lib.escapeShellArg (lib.concatStringsSep "," cfg.mainMonitors)}
-      export MSHELL_WINDOW_GAP=${lib.escapeShellArg (toString cfg.windowGap)}
+      export OVRSHL_MAIN_MONITORS=${lib.escapeShellArg (lib.concatStringsSep "," cfg.mainMonitors)}
+      export OVRSHL_WINDOW_GAP=${lib.escapeShellArg (toString cfg.windowGap)}
       exec ${lib.escapeShellArg (lib.getExe cfg.package)} -p ${lib.escapeShellArg configPath} "$@"
     '';
   };
 in
 {
-  options.programs.mshell = {
-    enable = lib.mkEnableOption "the mshell Quickshell desktop shell";
+  options.programs.ovrshl = {
+    enable = lib.mkEnableOption "the ovrshl Quickshell desktop shell";
     package = lib.mkOption {
       type = lib.types.package;
       default = pkgs.quickshell;
@@ -59,7 +59,7 @@ in
 
   config = lib.mkIf cfg.enable {
     xdg.enable = true;
-    xdg.configFile."quickshell/mshell".source = runtimeSource;
+    xdg.configFile."quickshell/ovrshl".source = runtimeSource;
     home.packages = [
       cfg.package
       launcher

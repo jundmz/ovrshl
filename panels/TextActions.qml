@@ -102,7 +102,7 @@ ColumnLayout {
         wrapMode: Text.WordWrap
         text: root.selectedAction.external
             ? (processor.externalAvailable ? "External processor destination: " + processor.destination
-                : "Not configured. Set MSHELL_TEXT_PROCESSOR and MSHELL_TEXT_DESTINATION; see docs/TEXT_ACTIONS.md.")
+                : "Not configured. Set OVRSHL_TEXT_PROCESSOR and OVRSHL_TEXT_DESTINATION; see docs/TEXT_ACTIONS.md.")
             : (root.selectedAction.id === "image_search"
                 ? "Creates a Google Images link locally. Only opening it sends the query to Google."
                 : "Offline processing on this computer. No network access.")

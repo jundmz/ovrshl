@@ -54,7 +54,7 @@ with (root / ".cache/tests/selection-toolbar.log").open("w") as log:
         ipc("customize").check_returncode()
         state = wait_for(lambda s: not s["settingsBusy"] and s["settingsMessage"] == "Tools saved")
         assert "stats" in state["tools"] and "copy" not in state["tools"], state
-        stored = json.loads((Path(os.environ["XDG_CONFIG_HOME"]) / "mshell/text-toolbar.json").read_text())
+        stored = json.loads((Path(os.environ["XDG_CONFIG_HOME"]) / "ovrshl/text-toolbar.json").read_text())
         assert stored == {"version": 1, "tools": state["tools"]}, stored
         ipc("close").check_returncode()
         state = wait_for(lambda s: not s["visible"])

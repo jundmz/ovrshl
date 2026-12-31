@@ -1,17 +1,17 @@
-# Text actions: mshell UI, independent processing
+# Text actions: ovrshl UI, independent processing
 
 ## Launcher prerequisite
 
-On this machine `qs` is not on PATH. Use `/home/jundmz/mshell/scripts/mshell.sh`
+On this machine `qs` is not on PATH. Use `/home/jundmz/backup/ovrshl/scripts/ovrshl.sh`
 instead. The launcher prefers `QS_BIN`, then `qs` on PATH, then the local
 `.cache/bin/qs` symlink to the available Nix-store binary. It adds the project
 path automatically and works from any directory. If that cached binary is garbage
 collected, install Quickshell or set `QS_BIN` to an available executable.
 
 ```sh
-/home/jundmz/mshell/scripts/mshell.sh ipc call shell status
-# Only if mshell is NOT already running, start it in another terminal:
-/home/jundmz/mshell/scripts/mshell.sh
+/home/jundmz/backup/ovrshl/scripts/ovrshl.sh ipc call shell status
+# Only if ovrshl is NOT already running, start it in another terminal:
+/home/jundmz/backup/ovrshl/scripts/ovrshl.sh
 ```
 
 IPC commands need an already-running shell. A binding in an example file is not an
@@ -25,7 +25,7 @@ so the toolbar examples use Super+Y and Super+Shift+Y.
 1. Select text in your browser and copy it with **Ctrl+C**.
 2. Open the panel from the palette (search for “Text actions”), or run:
    ```sh
-   /home/jundmz/mshell/scripts/mshell.sh ipc call shell toggle text
+   /home/jundmz/backup/ovrshl/scripts/ovrshl.sh ipc call shell toggle text
    ```
 3. Click **Paste clipboard** or press **Ctrl+V** in the text field. Review/edit it.
 4. Choose an action and click **Run action**. Copy the result or run again.
@@ -39,10 +39,10 @@ Select text in any application, then invoke the toolbar with a compositor shortc
 
 ```sh
 # Read the primary selection once, before showing/focusing the toolbar:
-/home/jundmz/mshell/scripts/mshell.sh ipc call shell toolbar
+/home/jundmz/backup/ovrshl/scripts/ovrshl.sh ipc call shell toolbar
 
 # Explicit alternative: copy the text first, then read the regular clipboard:
-/home/jundmz/mshell/scripts/mshell.sh ipc call shell clipboardToolbar
+/home/jundmz/backup/ovrshl/scripts/ovrshl.sh ipc call shell clipboardToolbar
 ```
 
 The example niri/Hyprland bindings now use **Super+Y** for primary selection and
@@ -95,7 +95,7 @@ Default buttons: **Copy, Translate, Summarize, Explain, Rewrite, Image search**.
   makes that reset persistent. Removing every tool is allowed; Tools… remains.
 
 Only tool IDs and their order are saved, atomically, to
-`$XDG_CONFIG_HOME/mshell/text-toolbar.json` (default `~/.config/mshell/text-toolbar.json`).
+`$XDG_CONFIG_HOME/ovrshl/text-toolbar.json` (default `~/.config/ovrshl/text-toolbar.json`).
 No selections, results, provider keys or arbitrary commands are saved there.
 Changes apply immediately in the current session; unsaved changes do not survive
 a shell restart. Invalid settings keep the defaults and show an error under Tools….
@@ -142,25 +142,25 @@ shell command. Each request is independent; this is not a chat/history interface
 `examples/text_processor_ollama.py` is a standalone example. It implements all four
 external actions via Ollama's chat endpoint at `http://127.0.0.1:11434/api/chat`.
 It bypasses environment proxies and refuses redirects. You must already have
-Ollama running and a suitable model installed; mshell never starts the server or
+Ollama running and a suitable model installed; ovrshl never starts the server or
 downloads a model. Model output can be inaccurate—review it before use.
 
-To keep processing outside mshell, copy the example yourself:
+To keep processing outside ovrshl, copy the example yourself:
 
 ```sh
 mkdir -p ~/.local/bin
-cp /home/jundmz/mshell/examples/text_processor_ollama.py ~/.local/bin/mshell-text-processor
-chmod +x ~/.local/bin/mshell-text-processor
+cp /home/jundmz/backup/ovrshl/examples/text_processor_ollama.py ~/.local/bin/ovrshl-text-processor
+chmod +x ~/.local/bin/ovrshl-text-processor
 
 # Substitute the name of an already-installed local model.
-MSHELL_TEXT_PROCESSOR="$HOME/.local/bin/mshell-text-processor" \
-MSHELL_TEXT_DESTINATION='Local Ollama · 127.0.0.1:11434' \
-MSHELL_OLLAMA_MODEL='your-installed-model' \
-/home/jundmz/mshell/scripts/mshell.sh
+OVRSHL_TEXT_PROCESSOR="$HOME/.local/bin/ovrshl-text-processor" \
+OVRSHL_TEXT_DESTINATION='Local Ollama · 127.0.0.1:11434' \
+OVRSHL_OLLAMA_MODEL='your-installed-model' \
+/home/jundmz/backup/ovrshl/scripts/ovrshl.sh
 ```
 
 These variables must be in the environment of the **shell process**, not just a
-later IPC command. Restart mshell with them if it is already running. Select an
+later IPC command. Restart ovrshl with them if it is already running. Select an
 external action, inspect the destination label, check the consent box, then Run.
 Consent is cleared after each run and whenever input/action/language changes.
 
@@ -204,12 +204,12 @@ print(json.dumps({"version": 1, "ok": True, "text": result}))
 ```
 
 See the complete example for validation, bounded reads, timeout handling and
-request construction. Test its protocol independently of mshell with **non-private
+request construction. Test its protocol independently of ovrshl with **non-private
 sample text**; this command contacts your configured local Ollama:
 
 ```sh
 printf '%s\n' '{"version":1,"action":"summarize","text":"A short example paragraph.","options":{}}' \
-  | MSHELL_OLLAMA_MODEL='your-installed-model' ~/.local/bin/mshell-text-processor
+  | OVRSHL_OLLAMA_MODEL='your-installed-model' ~/.local/bin/ovrshl-text-processor
 ```
 
 Requirements for your processor:
@@ -220,7 +220,7 @@ Requirements for your processor:
 - Exit after the response. Nonzero exit/no response is shown as a generic failure.
 - Return safe error descriptions without echoing input, credentials or raw provider
   responses. The shell does not log input/output or processor stderr.
-- Do not spawn detached/background jobs. mshell kills the direct process on Cancel,
+- Do not spawn detached/background jobs. ovrshl kills the direct process on Cancel,
   timeout (65 seconds), or panel destruction; it is not a process-tree supervisor.
 - Set a shorter provider timeout (the example uses 55 seconds). Cancellation cannot
   recall text already transmitted or guarantee a server stops processing it.

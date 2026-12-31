@@ -18,8 +18,8 @@ shutil.copyfile(root / "services/TextProcessor.qml", harness / "services/TextPro
 shutil.copyfile(root / "services/TextToolCatalog.js", harness / "services/TextToolCatalog.js")
 shutil.copyfile(root / "scripts/text_actions.py", harness / "scripts/text_actions.py")
 config = str(harness / "shell.qml")
-env = dict(os.environ, MSHELL_TEXT_PROCESSOR=str(root / "tests/mock_text_processor.py"),
-           MSHELL_TEXT_DESTINATION="Offline test fixture")
+env = dict(os.environ, OVRSHL_TEXT_PROCESSOR=str(root / "tests/mock_text_processor.py"),
+           OVRSHL_TEXT_DESTINATION="Offline test fixture")
 
 
 def ipc(*args):

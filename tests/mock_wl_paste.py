@@ -4,7 +4,7 @@ import os
 import sys
 import time
 
-mode = os.environ.get("MSHELL_TEST_SELECTION_MODE", "text")
+mode = os.environ.get("OVRSHL_TEST_SELECTION_MODE", "text")
 if mode == "missing":
     sys.stderr.write("private diagnostic that must not be exposed")
     sys.exit(1)
