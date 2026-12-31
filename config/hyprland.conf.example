@@ -1,0 +1,13 @@
+# Example for Hyprland versions using hyprland.conf syntax.
+# Not installed automatically. Review conflicts with your existing bindings.
+# Replace /home/jundmz/mshell if you move the project.
+exec-once = /home/jundmz/mshell/scripts/mshell.sh
+bind = SUPER, SPACE, exec, /home/jundmz/mshell/scripts/mshell.sh ipc call shell toggle palette
+bind = SUPER, A, exec, /home/jundmz/mshell/scripts/mshell.sh ipc call shell toggle mixer
+bind = SUPER, N, exec, /home/jundmz/mshell/scripts/mshell.sh ipc call shell toggle notifications
+bind = SUPER, Y, exec, /home/jundmz/mshell/scripts/mshell.sh ipc call shell toolbar
+bind = SUPER SHIFT, Y, exec, /home/jundmz/mshell/scripts/mshell.sh ipc call shell clipboardToolbar
+bind = SUPER, slash, exec, /home/jundmz/mshell/scripts/mshell.sh ipc call shell toggle help
+bind = SUPER SHIFT, Escape, exec, /home/jundmz/mshell/scripts/mshell.sh ipc call shell toggle power
+# On Hyprland versions using Lua configuration, translate these bindings to
+# that version's API. Do not paste this file into Lua configuration.

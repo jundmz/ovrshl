@@ -1,0 +1,15 @@
+// Merge into your existing niri config; do not replace it wholesale.
+// Replace /home/jundmz/mshell if you move the project.
+// Review conflicts. Launcher uses qs on PATH, QS_BIN, or the local cached binary.
+spawn-at-startup "/home/jundmz/mshell/scripts/mshell.sh"
+binds {
+    Mod+Space { spawn "/home/jundmz/mshell/scripts/mshell.sh" "ipc" "call" "shell" "toggle" "palette"; }
+    Mod+A { spawn "/home/jundmz/mshell/scripts/mshell.sh" "ipc" "call" "shell" "toggle" "mixer"; }
+    Mod+N { spawn "/home/jundmz/mshell/scripts/mshell.sh" "ipc" "call" "shell" "toggle" "notifications"; }
+    // Super+T already launches a terminal on this machine. Use Super+Y instead.
+    Mod+Y { spawn "/home/jundmz/mshell/scripts/mshell.sh" "ipc" "call" "shell" "toolbar"; }
+    // Explicit clipboard alternative: copy text before invoking this binding.
+    Mod+Shift+Y { spawn "/home/jundmz/mshell/scripts/mshell.sh" "ipc" "call" "shell" "clipboardToolbar"; }
+    Mod+Slash { spawn "/home/jundmz/mshell/scripts/mshell.sh" "ipc" "call" "shell" "toggle" "help"; }
+    Mod+Shift+Escape { spawn "/home/jundmz/mshell/scripts/mshell.sh" "ipc" "call" "shell" "toggle" "power"; }
+}
